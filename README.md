@@ -12,11 +12,13 @@ The profile instructions and skill files are included in this repository. The la
 
 | Profile | Command | Starting workflows |
 | --- | --- | --- |
-| Software engineer | `./scripts/start-profile software-engineer` | Git, debugging, tests, CI checks, and engineering documentation |
+| Software engineer | `./scripts/start-profile software-engineer` | Git, debugging, tests, CI checks, engineering documents, and Google Docs or Slides |
 | Chemistry PhD in electrochemistry | `./scripts/start-profile chemistry-professor` | Research explanations, literature reviews, electrochemical analysis, and thesis or publication figures and slides |
 | Supply chain analysis and demand planning | `./scripts/start-profile supply-chain-analyst` | Inventory and supplier scorecards, SQL reconciliation, Power Query imports, forecast backtests, bias tracking, and planner overrides |
 
 The previous `./scripts/start-profile demand-planner` command opens the combined profile.
+
+The software engineer profile loads [Google Docs](skills/google-docs/SKILL.md) and [Google Slides](skills/google-slides/SKILL.md) at startup. Native Google editing uses an available integration with the required read and write capabilities, or a signed-in browser. Sign in to the relevant Google account when the task requires access to its documents.
 
 To open a role in Codex desktop, add `--app` before the role name. For example, run `./scripts/start-profile --app chemistry-professor`. In a new chat for the opened role folder, Codex uses that folder’s `AGENTS.md` to read the profile and its startup skills on the first request. To initialize an existing chat, use `--prompt` and paste its output.
 

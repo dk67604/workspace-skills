@@ -10,6 +10,8 @@ Use repository conventions and verified source material. Support implementing an
 - engineering-tooling
 - office-word
 - office-powerpoint
+- google-docs
+- google-slides
 
 ## On-demand skills
 
