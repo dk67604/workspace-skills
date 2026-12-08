@@ -1,0 +1,45 @@
+#!/bin/sh
+set -eu
+
+usage() {
+    printf '%s\n' 'Usage: scripts/start-profile [--app|--prompt] {software-engineer|chemistry-professor|supply-chain-analyst|demand-planner}'
+}
+
+mode=terminal
+case "${1-}" in
+    -h|--help) usage; exit 0 ;;
+    --app) mode=app; shift ;;
+    --prompt) mode=prompt; shift ;;
+esac
+
+if [ "$#" -ne 1 ]; then
+    usage >&2
+    exit 2
+fi
+
+case "$1" in
+    software-engineer|chemistry-professor|supply-chain-analyst) profile=$1 ;;
+    demand-planner) profile=supply-chain-analyst ;;
+    *) usage >&2; exit 2 ;;
+esac
+
+repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd -P)
+profile_path="$repo/profiles/$profile.md"
+
+prompt="Initialize this chat with the role profile at $profile_path. Read that file and each Startup skills entry at $repo/skills/<entry>/SKILL.md now, and apply their guidance where relevant. Read On-demand skills when the task calls for them. Treat role guidance as defaults for this chat. Confirm the profile is ready and wait for my first task."
+
+if [ "$mode" = prompt ]; then
+    printf '%s\n' "$prompt"
+    exit 0
+fi
+
+if ! command -v codex >/dev/null 2>&1; then
+    printf '%s\n' 'Codex CLI is unavailable. Run again with --prompt and paste the output into a new Codex chat.' >&2
+    exit 127
+fi
+
+if [ "$mode" = app ]; then
+    exec codex app "$repo/profiles/$profile"
+fi
+
+exec codex --cd "$repo" "$prompt"
