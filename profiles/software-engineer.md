@@ -10,11 +10,13 @@ Use repository conventions and verified source material. Support implementing an
 - engineering-tooling
 - office-word
 - office-powerpoint
-- google-docs
-- google-slides
+- gws-shared
+- gws-docs
+- gws-slides
 
 ## On-demand skills
 
+- gws-docs-write
 - office-excel
 - research-evidence
 - reproducible-data-analysis

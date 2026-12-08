@@ -18,7 +18,15 @@ The profile instructions and skill files are included in this repository. The la
 
 The previous `./scripts/start-profile demand-planner` command opens the combined profile.
 
-The software engineer profile loads [Google Docs](skills/google-docs/SKILL.md) and [Google Slides](skills/google-slides/SKILL.md) at startup. Native Google editing uses an available integration with the required read and write capabilities, or a signed-in browser. Sign in to the relevant Google account when the task requires access to its documents.
+The software engineer profile loads the upstream [Google Docs](skills/gws-docs/SKILL.md), [Google Slides](skills/gws-slides/SKILL.md), and [shared CLI guidance](skills/gws-shared/SKILL.md) at startup. The [Docs-writing helper](skills/gws-docs-write/SKILL.md) is available on demand. These skills were copied from the community-maintained [googleworkspace/cli](https://github.com/googleworkspace/cli) repository. Their [source revision and Apache 2.0 license](skills/gws-shared/UPSTREAM.md) are included.
+
+To use these Google skills, install a compatible `gws` release and configure Google Cloud OAuth credentials using the [upstream setup instructions](https://github.com/googleworkspace/cli#authentication). Then sign in and check the available commands.
+
+```sh
+gws auth login
+gws docs --help
+gws slides --help
+```
 
 To open a role in Codex desktop, add `--app` before the role name. For example, run `./scripts/start-profile --app chemistry-professor`. In a new chat for the opened role folder, Codex uses that folder’s `AGENTS.md` to read the profile and its startup skills on the first request. To initialize an existing chat, use `--prompt` and paste its output.
 
@@ -40,7 +48,7 @@ Every profile loads [D3 visualization](skills/d3-visualization/SKILL.md) at star
 | [Reproducible data analysis](skills/reproducible-data-analysis/SKILL.md) | Python or R analysis, notebooks, data validation, and static plots |
 | [PDF documents](skills/pdf-documents/SKILL.md) | Reading articles, extracting tables, and producing reviewed PDF outputs |
 
-These workspace-authored workflows include links to the public skills and professional guidance used in their design. Analysis and PDF tasks use packages and tools available in the active environment. The relevant skill describes the checks to perform and the limitations to report.
+The Google Workspace skills include upstream source and license information. The workspace-authored workflows link to the public skills and professional guidance used in their design. Analysis and PDF tasks use packages and tools available in the active environment. The relevant skill describes the checks to perform and the limitations to report.
 
 ## Edit and extend
 
