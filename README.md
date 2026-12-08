@@ -6,17 +6,19 @@ A shared collection of professional writing, Microsoft Office, engineering, and 
 
 1. Clone this repository or download it to your computer, then open a terminal in the repository root.
 2. Install the [Codex CLI](https://developers.openai.com/codex/cli/) and sign in. Confirm the command is available with `codex --version`.
-3. Run the command for your role below. The terminal session opens with a prompt that asks Codex to read the profile and its startup skills.
+3. Run the command for your operating system below. The terminal session opens with a prompt that asks Codex to read the profile and its startup skills.
 
 The profile instructions and skill files are included in this repository. The launcher reads them from your checkout, so no separate skill installation is required for these profile sessions.
 
-| Profile | Command | Starting workflows |
+| Profile | macOS or Linux | Windows PowerShell |
 | --- | --- | --- |
-| Software engineer | `./scripts/start-profile software-engineer` | Git, debugging, tests, CI checks, engineering documents, and Google Docs or Slides |
-| Chemistry PhD in electrochemistry | `./scripts/start-profile chemistry-professor` | Research explanations, literature reviews, electrochemical analysis, and thesis or publication figures and slides |
-| Supply chain analysis and demand planning | `./scripts/start-profile supply-chain-analyst` | Inventory and supplier scorecards, SQL reconciliation, Power Query imports, forecast backtests, bias tracking, and planner overrides |
+| Software engineer | `./scripts/start-profile software-engineer` | `.\scripts\start-profile.ps1 software-engineer` |
+| Chemistry PhD in electrochemistry | `./scripts/start-profile chemistry-professor` | `.\scripts\start-profile.ps1 chemistry-professor` |
+| Supply chain analysis and demand planning | `./scripts/start-profile supply-chain-analyst` | `.\scripts\start-profile.ps1 supply-chain-analyst` |
 
-The previous `./scripts/start-profile demand-planner` command opens the combined profile.
+The `demand-planner` role name opens the combined supply chain profile in either launcher.
+
+On Windows, use Windows PowerShell 5.1 or PowerShell 7. The PowerShell launcher resolves the checkout location from its own path and accepts paths containing spaces. From Command Prompt, invoke it with `powershell.exe -NoProfile -File .\scripts\start-profile.ps1 chemistry-professor`. If your organization's script policy prevents running local scripts, use the manual desktop setup below under that policy. [Microsoft's PowerShell guidance](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
 
 The software engineer profile loads the upstream [Google Docs](skills/gws-docs/SKILL.md), [Google Slides](skills/gws-slides/SKILL.md), and [shared CLI guidance](skills/gws-shared/SKILL.md) at startup. The [Docs-writing helper](skills/gws-docs-write/SKILL.md) is available on demand. These skills were copied from the community-maintained [googleworkspace/cli](https://github.com/googleworkspace/cli) repository. Their [source revision and Apache 2.0 license](skills/gws-shared/UPSTREAM.md) are included.
 
@@ -28,17 +30,19 @@ gws docs --help
 gws slides --help
 ```
 
-To open a role in Codex desktop, add `--app` before the role name. For example, run `./scripts/start-profile --app chemistry-professor`. In a new chat for the opened role folder, Codex uses that folder’s `AGENTS.md` to read the profile and its startup skills on the first request. To initialize an existing chat, use `--prompt` and paste its output.
+To open a role in Codex desktop, run `./scripts/start-profile --app chemistry-professor` on macOS or Linux, or `.\scripts\start-profile.ps1 chemistry-professor -App` in PowerShell. This uses the installed CLI's `codex app` command where supported. In a new chat for the opened role folder, Codex uses that folder's `AGENTS.md` to read the profile and its startup skills on the first request.
+
+To initialize an existing chat, print the startup prompt and paste it into that chat. Use `./scripts/start-profile --prompt chemistry-professor` on macOS or Linux, or `.\scripts\start-profile.ps1 chemistry-professor -Prompt` in PowerShell. Prompt mode works without the Codex CLI installed.
 
 The chemistry profile defaults to PhD-level electrochemistry in all writing and explanations. It loads [electrochemistry research](skills/electrochemistry-research/SKILL.md), source verification, and [instructional diagrams](skills/instructional-diagrams/SKILL.md) at startup. It adapts the level when a task specifies another audience. The command uses the existing `chemistry-professor` profile name.
 
-Chemistry deliverables go to `~/Downloads/ws/` by default. Create that folder when needed and grant the active session permission to write there if its filesystem settings require it.
+Chemistry deliverables go to `%USERPROFILE%\Downloads\ws\` on Windows, typically `C:\Users\YourName\Downloads\ws\`, and `~/Downloads/ws/` on macOS or Linux. Create that folder when needed and grant the active session permission to write there if its filesystem settings require it.
 
 To verify setup, ask Codex “Which profile and startup skills did you load?” and compare its answer with the matching file in [`profiles/`](profiles/). The launcher supplies an instruction to read those files. Successful loading depends on the active session being able to access them.
 
 After startup, try a request that names the audience, source material, and output. A supply chain analyst could ask, “Use the attached shipment report to build an Excel scorecard for our operations team. Calculate on-time delivery using the definition in the report and flag the three largest exceptions.”
 
-If `--app` cannot open the desktop app, open this repository in Codex desktop, run `./scripts/start-profile --prompt chemistry-professor` with your chosen role, and paste the printed prompt into a new chat.
+For manual desktop setup, open the matching role folder such as `profiles/chemistry-professor` in Codex desktop and start a new chat. Its `AGENTS.md` points to the profile and skills. You can also open this repository, paste the generated startup prompt into a new chat, and use the same role defaults.
 
 Every profile loads [D3 visualization](skills/d3-visualization/SKILL.md) at startup for interactive web charts and diagrams. These shared workflows are also available as relevant to the task.
 

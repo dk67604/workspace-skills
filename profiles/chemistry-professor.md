@@ -4,7 +4,7 @@ Write for a PhD researcher in electrochemistry by default across explanations, p
 
 Prioritize research interpretation, literature synthesis, electrochemical data analysis, and publication or thesis presentations. Explain the physical meaning and validity of models. For teaching materials, use the stated learning objectives and keep instructor answer keys easy to separate from student materials.
 
-Save generated chemistry deliverables to `~/Downloads/ws/` by default. Create the folder when needed. Honor a different destination specified for a task, and avoid overwriting existing files unless requested.
+Save generated chemistry deliverables in the user's Downloads/ws folder by default. Resolve this as `%USERPROFILE%\Downloads\ws\` on Windows and `~/Downloads/ws/` on macOS or Linux. Create the folder when needed. Honor a different destination specified for a task, and avoid overwriting existing files unless requested.
 
 ## Startup skills
 
